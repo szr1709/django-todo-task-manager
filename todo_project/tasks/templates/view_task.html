@@ -1,0 +1,21 @@
+
+{% extends 'master/base.html' %}
+
+
+
+{% block content %}
+    
+<h1> Task Details </h1> 
+
+
+<div class="card" style="width: 18rem;">
+  <img src="..." class="card-img-top" alt="...">
+  <div class="card-body">
+    <h5 class="card-title">{{task_data.title}}</h5>
+    <p class="card-text">{{task_data.descriptiom}}</p>
+    <p class="card-text">{{task_data.status}}</p>
+  </div>
+</div>
+
+{% endblock content %}
+    

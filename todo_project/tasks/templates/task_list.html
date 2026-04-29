@@ -1,0 +1,44 @@
+{% extends 'master/base.html' %}
+
+
+
+{% block content %}
+    
+<h1> Task List </h1> 
+
+<a href="{% url 'add_task' %}" class = "btn btn-success"> Add Task </a>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th scope="col">SL</th>
+      <th scope="col">Title</th>
+      <th scope="col">Status</th>
+      <th scope="col">Action</th>
+    </tr>
+  </thead>
+  <tbody>
+
+    
+    {% for task in task_data %}
+
+    
+    <tr>
+      <th scope="row">{{forloop.counter}}</th>
+      <td>{{task.title}}</td>
+      <td>{{task.status}}</td>
+      <td>
+        <a href="{% url 'view_task' task.id %}" class="badge bg-primary">View </a>
+        <a href="{% url 'update_task' task.id %}" class="badge bg-success">Edit </a>
+        <a href="{% url 'delete_task' task.id %}" class="badge bg-danger">Delete </a>
+        
+      </td>
+    </tr>
+        
+    {% endfor %}
+        
+
+    
+  </tbody>
+</table>
+{% endblock content %}
+    
